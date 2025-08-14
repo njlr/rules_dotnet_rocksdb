@@ -1,4 +1,4 @@
-load("@rules_dotnet//dotnet:defs.bzl", "fsharp_binary")
+load("@rules_dotnet//dotnet:defs.bzl", "fsharp_binary", "publish_binary")
 
 fsharp_binary(
   name = "app",
@@ -13,4 +13,12 @@ fsharp_binary(
     "@paket.main//rocksdb",
   ],
   treat_warnings_as_errors = True,
+)
+
+publish_binary(
+  name = "app_linux_x64",
+  binary = ":app",
+  target_framework = "net8.0",
+  self_contained = True,
+  runtime_identifier = "linux-x64",
 )
