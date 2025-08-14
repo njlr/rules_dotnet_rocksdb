@@ -1,0 +1,6 @@
+STORAGE: NONE
+RESTRICTION: == net8.0
+NUGET
+  remote: https://api.nuget.org/v3/index.json
+    FSharp.Core (9.0.303)
+    RocksDB (10.2.1.58549)
